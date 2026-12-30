@@ -8,32 +8,50 @@ while True:
     print("load, add, sub, print, exit")
     command = input("enter command:")
     part = command.split()
+    if part[0] in ["load", "add", "sub"]:
+        try:
+            num = int(part[1])
+        
+        except IndexError:
+            print("error enter part(for example: load 10)")
+            continue
+        except ValueError:
+            print("value error")
+            continue
     
     if part[0] == "load":
         print("Availble register:", " ".join(register))
         x = input("enter register:").upper()
-        if not x in register:
+        if x in register:
+            register[x] = int(part[1])
+                    
+            print(f"register {x} = {register[x]}")
+        else:
             print("error")
-            
-        register[x] = int(part[1])
         
-        print(f"register {x} = {register[x]}")
-    
     elif part[0] == "add":
         adr = input("enter register:").upper()
-        
-        register[adr] = register[adr] + int(part[1])
-        print(f"register {adr} = {register[adr]}")
+        if adr in register:
+            register[adr] = register[adr] + int(part[1])
+            print(f"register {adr} = {register[adr]}")
+        else:
+            print("error")
         
     elif part[0] == "sub":
         ssr = input("enter register:").upper()
-        register[ssr] = register[ssr] - int(part[1])
-        print(f"register {ssr} = {register[ssr]}")
+        if ssr in register:
+            register[ssr] = register[ssr] - int(part[1])
+            print(f"register {ssr} = {register[ssr]}")
+        else:
+            print("error")
     
     elif part[0] == "print":
         print("Available registers:", ", ".join(register))
         ch = input("enter register:").upper()
-        print(f"register {ch} = {register[ch]}")
+        if ch in register:
+            print(f"register {ch} = {register[ch]}")
+        else:
+            print("error")
     
     elif part[0] == "exit":
         break
