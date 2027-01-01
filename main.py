@@ -4,8 +4,11 @@ register = {
     "C": 0,
 }
 
+ram = [0] * 10
+
 while True:
     print("load, add, sub, print, exit")
+    print("store")
     command = input("enter command:")
     part = command.split()
     
@@ -57,6 +60,29 @@ while True:
             print(f"register {ch} = {register[ch]}")
         else:
             print("error")
+            
+    elif part[0] == "store":
+        if len(part) == 3:
+            try:
+                address = int(part[1])
+            
+                if 0 <= address < len(ram):
+                    
+                    reg = part[2].upper()
+                    if reg in register:
+                        ram[address] = register[part[2]]
+                        print(f"copy register{part[2]}: {register[part[2]]} to ram {address}.")
+                        print(f"now ram {part[1]}. is {ram[address]}")
+                    else:
+                        print(f"error register {part[2]} not found")
+                else:
+                    print("error: ram value is 0-9")
+                    
+            except ValueError:
+                print("enter number at ram address")
+        else:
+            print("enter again")
+            print("example: store 1 A")
     
     elif part[0] == "exit":
         break
