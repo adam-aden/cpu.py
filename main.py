@@ -8,7 +8,7 @@ ram = [0] * 10
 
 while True:
     print("load, add, sub, print, exit")
-    print("store")
+    print("store, read")
     command = input("enter command:")
     part = command.split()
     
@@ -83,6 +83,10 @@ while True:
         else:
             print("enter again")
             print("example: store 1 A")
+            
+    elif part[0] == "read":
+        pass
+    
     
     elif part[0] == "exit":
         break
